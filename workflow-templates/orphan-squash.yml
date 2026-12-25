@@ -1,0 +1,31 @@
+name: Squash History (Orphan)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  squash:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Squash all commits into one
+        run: |
+          OWNER="${{ github.repository_owner }}"
+          BRANCH="${{ github.ref_name }}"
+          git config user.name "$OWNER"
+          git config user.email "${OWNER}@users.noreply.github.com"
+          
+          git checkout --orphan temp_branch
+          rm -f .github/workflows/orphan-squash.yml
+          git add -A
+          git commit -m "Init"
+          
+          git branch -D "$BRANCH"
+          git branch -m "$BRANCH"
+          git push --force origin "$BRANCH"

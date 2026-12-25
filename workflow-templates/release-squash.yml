@@ -1,0 +1,31 @@
+name: Squash Since Last Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  squash:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Auto-detect latest release tag and squash
+        run: |
+          OWNER="${{ github.repository_owner }}"
+          BRANCH="${{ github.ref_name }}"
+          git config user.name "$OWNER"
+          git config user.email "${OWNER}@users.noreply.github . com"
+          
+          LAST_TAG=$(git describe --tags --abbrev=0)
+          echo "Squashing everything after tag: $LAST_TAG"
+          
+          git reset --soft "$LAST_TAG"
+          rm -f .github/workflows/release-squash.yml
+          git add -A
+          git commit -m "Release after $LAST_TAG"
+          git push --force origin "$BRANCH"

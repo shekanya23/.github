@@ -1,0 +1,5 @@
+{
+  "name": "Squash Since Last Release",
+  "description": "Auto-detect the latest release tag and squash all subsequent commits into a single release commit.",
+  "iconName": "octicon tag"
+}

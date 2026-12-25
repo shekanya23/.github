@@ -1,0 +1,39 @@
+name: Squash Fork History (Auto)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  squash:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Auto-detect upstream parent and squash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          OWNER="${{ github.repository_owner }}"
+          BRANCH="${{ github.ref_name }}"
+          git config user.name "$OWNER"
+          git config user.email "${OWNER}@users.noreply.github . com"
+          
+          UPSTREAM_URL=$(gh api "repos/${{ github.repository }}" --jq '.parent.clone_url')
+          if [ -z "$UPSTREAM_URL" ] || [ "$UPSTREAM_URL" = "null" ]; then
+            echo "Error: This repository is not a fork!"
+            exit 1
+          fi
+          
+          git remote add upstream "$UPSTREAM_URL"
+          git fetch upstream "$BRANCH"
+          git reset --soft "upstream/$BRANCH"
+          
+          rm -f .github/workflows/fork-squash.yml
+          git add -A
+          git commit -m "Apply custom patches on $BRANCH"
+          git push --force origin "HEAD:$BRANCH"
