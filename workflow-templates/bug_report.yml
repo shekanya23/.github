@@ -1,0 +1,34 @@
+name: Bug Report
+description: Report a kernel crash, module issue, or hardware bug
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Device & Android Version
+      placeholder: "e.g. Moto Z2 Play (albus), LineageOS 18.1 (Android 11)"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Kernel / Module Version
+      placeholder: "e.g. v1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: Clear and concise description of what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (logcat / dmesg / last_kmsg)
+      description: Paste relevant logs or attach a .txt/.zip file below. Bug reports without logs may be closed.
+      render: shell
+    validations:
+      required: true
