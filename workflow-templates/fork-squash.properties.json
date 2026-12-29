@@ -1,0 +1,5 @@
+{
+  "name": "Squash Fork History (Auto)",
+  "description": "Auto-detect upstream parent repository and squash all custom commits on top of it into a single commit.",
+  "iconName": "octicon repo-forked"
+}

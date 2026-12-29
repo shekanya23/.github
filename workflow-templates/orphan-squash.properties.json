@@ -1,0 +1,5 @@
+{
+  "name": "Squash History (Orphan)",
+  "description": "Reset entire repository history into a single initial commit (for standalone repos only, do not use on forks).",
+  "iconName": "octicon git-commit"
+}
